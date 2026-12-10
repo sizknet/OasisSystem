@@ -1,5 +1,5 @@
 # VoidSpawnの判定Y座標（これより下に行くとロビーに飛びます）
-void-y: 0
+void-y: -60
 
 # ロビーの位置情報（/sethub で自動更新されます）
 hub: {}
@@ -7,4 +7,4 @@ hub: {}
 # メンテナンスkickメッセージ
 maintenance:
   enabled: false
-  message: "§cこのサーバーはメンテナンス中です。\n§eお問い合わせはこちら: https://example.com"
+  message: "§cこのサーバーはメンテナンス中です。\n§eお問い合わせはこちら: https://sizk.pages.dev/support"
