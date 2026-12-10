@@ -1,9 +1,15 @@
 name: SystemPlugin
 version: 1.0.0
 main: com.yourname.system.SystemMain
-api-version: '26.3'
+api-version: '1.21'
 author: Lume6JP
+
 commands:
+  systemplugin:
+    description: SystemPluginの管理コマンド（リロードなど）
+    usage: /systemplugin reload
+    permission: system.admin
+    aliases: [sp, sys]
   hub:
     description: ロビーへ移動します。
     aliases: [spawn]
@@ -22,3 +28,8 @@ commands:
     description: サーバーのメンテナンスモードを切り替えます
     permission: duel.admin
     usage: /maintenance <on|off>
+
+permissions:
+  system.admin:
+    description: SystemPluginの管理者権限
+    default: op
