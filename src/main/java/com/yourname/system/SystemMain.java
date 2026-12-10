@@ -61,6 +61,7 @@ public class SystemMain extends JavaPlugin implements CommandExecutor, Listener 
         Bukkit.getPluginManager().registerEvents(new PartyGUI(partyManager), this);
 
         // 3. システムコマンドの登録
+        if (getCommand("systemplugin") != null) getCommand("systemplugin").setExecutor(this);
         if (getCommand("hub") != null) getCommand("hub").setExecutor(this);
         if (getCommand("leave") != null) getCommand("leave").setExecutor(this);
         if (getCommand("sethub") != null) getCommand("sethub").setExecutor(this);
@@ -132,6 +133,25 @@ public class SystemMain extends JavaPlugin implements CommandExecutor, Listener 
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
+        // ★ /systemplugin reload（コンソール・Discordからも実行可能）
+        if (command.getName().equalsIgnoreCase("systemplugin")) {
+            if (args.length > 0 && args[0].equalsIgnoreCase("reload")) {
+                if (!sender.hasPermission("system.admin")) {
+                    sender.sendMessage("§c権限がありません。");
+                    return true;
+                }
+                reloadConfig();
+                sender.sendMessage("§a§l[System] §aconfig.yml を再読み込みしました！");
+                if (sender instanceof Player) {
+                    Player p = (Player) sender;
+                    p.playSound(p.getLocation(), Sound.ENTITY_PLAYER_LEVELUP, 1f, 1f);
+                }
+                return true;
+            }
+            sender.sendMessage("§c使用方法: /systemplugin reload");
+            return true;
+        }
+
         if (!(sender instanceof Player)) {
             sender.sendMessage("プレイヤーのみ実行できます。");
             return true;
